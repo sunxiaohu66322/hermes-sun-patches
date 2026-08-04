@@ -57,12 +57,24 @@ class FunnelMemoryProvider:
     def on_session_end(self, session_data=None):
         """Run distill_capsule.py to distill the session into a memory capsule."""
         try:
-            subprocess.run(
+            result = subprocess.run(
                 ["python3", DISTILL_SCRIPT],
                 check=False,
-                timeout=120,
+                timeout=30,
                 capture_output=True,
             )
+            if result.returncode != 0:
+                sys.stderr.write(
+                    "distill_capsule.py exited with code %s\n" % result.returncode
+                )
+                if result.stderr:
+                    sys.stderr.write(result.stderr.decode("utf-8", errors="replace"))
+        except subprocess.TimeoutExpired as e:
+            sys.stderr.write(
+                "distill_capsule.py timed out after 30s; skipping capsule distill\n"
+            )
+            if e.stderr:
+                sys.stderr.write(e.stderr.decode("utf-8", errors="replace"))
         except Exception:
             pass
 
