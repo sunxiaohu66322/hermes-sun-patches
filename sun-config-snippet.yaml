@@ -31,7 +31,7 @@ memory:
     provider: local
   memory_char_limit: 2200
   memory_enabled: true
-  provider: ''
+  provider: funnel-memory
   user_char_limit: 1375
   user_profile_enabled: true
 moa:

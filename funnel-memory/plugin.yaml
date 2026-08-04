@@ -1,0 +1,16 @@
+name: funnel-memory
+version: 1.0.0
+description: >-
+  Funnel Memory - 4-tier filtering memory system.
+  L0 directives(always in prompt) -> L1 capsules(experience) -> L2 details(vector search 101:8791) -> L3 archive(cold).
+  Auto decay, reference count promotion, session-end distillation, pre-compress extraction.
+author: Simon Sun
+homepage: https://github.com/sunxiaohu66322/hermes-sun-patches
+pip_dependencies: []
+requires_env: []
+hooks:
+  - on_turn_start
+  - on_session_end
+  - on_pre_compress
+  - on_delegation
+  - on_memory_write
