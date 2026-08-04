@@ -1,0 +1,67 @@
+delegation:
+  acp_args:
+  - -d
+  - Ubuntu
+  - --
+  - bash
+  - -lc
+  - source /home/simon/.bashrc_noninteractive 2>/dev/null; exec /home/simon/.npm-global/bin/claude
+    --dangerously-skip-permissions --print --output-format stream-json
+  acp_command: wsl.exe
+  api_mode: chat_completions
+  child_timeout_seconds: 1800
+  inherit_mcp_toolsets: true
+  max_concurrent_children: 8
+  max_iterations: 300
+  max_spawn_depth: 3
+  model: xopglm52
+  orchestrator_enabled: true
+  provider: custom
+  reasoning_effort: high
+  subagent_auto_approve: true
+  use_worktree: true
+learn:
+  auto_distill: true
+  auto_mode: true
+  skills_dir: /home/simon/.hermes/skills
+memory:
+  embedding:
+    device: cpu
+    model: paraphrase-multilingual-MiniLM-L12-v2
+    provider: local
+  memory_char_limit: 2200
+  memory_enabled: true
+  provider: ''
+  user_char_limit: 1375
+  user_profile_enabled: true
+moa:
+  default_preset: default
+  presets:
+    deep_review:
+      aggregator:
+        model: xopglm52
+        provider: custom:wsl-v3
+      enabled: true
+      reference_models:
+      - enabled: true
+        model: xopdeepseekv4pro
+        provider: custom:wsl-v3
+      - enabled: true
+        model: xopglm52
+        provider: custom:wsl-v3
+      - enabled: true
+        model: xopqwen35v35b
+        provider: custom:wsl-v3
+    default:
+      aggregator:
+        model: xopglm52
+        provider: custom:wsl-v3
+      enabled: true
+      reference_models:
+      - enabled: true
+        model: xopdeepseekv4pro
+        provider: custom:wsl-v3
+      - enabled: true
+        model: xopqwen35v35b
+        provider: custom:wsl-v3
+  privacy_filter: display
